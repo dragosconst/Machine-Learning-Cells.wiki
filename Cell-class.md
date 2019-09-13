@@ -3,7 +3,7 @@
 The Cell class is supposed to be a class that encompasses all the relevant info of a cell and also handles the cell's drawing, collision etc. In other words, it contains both the Graphics-related part of a cell and the Information-related part. At the moment(13.09.2019), it only contains data relevant for the Graphics part, since the work on the A.I. has not even started yet.
 
 ***
-## The functions of the Cell class so far are:
+## The methods of the Cell class so far are:
 Note this might not be the exact order they appear in the Cell class, any rearrangement I've made should have a reason behind it(ie more logical grouping, functions that are related etc)
 * \_\_init\_\_(app)
 * _chooseShape()
@@ -30,3 +30,8 @@ Note this might not be the exact order they appear in the Cell class, any rearra
 * _drawRhomb(scene, view)
 * _drawRect(scene, view)
 * _drawSquare(scene, view)
+
+***
+Oh boy, these sure look like a lot of methods. And to think that I haven't listed all the class\object variables! Don't worry yet, though, because, before diving right into explaining every method individually, I will attempt to explain the logic behind the Cell class(right now, it's just the Graphics-related part).
+# The internal logic of the Cell
+By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell.
