@@ -3,4 +3,4 @@ Greetings, I hope I'm doing this(the wiki) right. Anyways, at the moment, the wi
 
 ***
 ## Classes:
-1. Cell class
+[1. Cell class](https://github.com/dragosconst/Machine-Learning-Cells/wiki/Cell-class)
