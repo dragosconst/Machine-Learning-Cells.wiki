@@ -13,12 +13,12 @@ Note this might not be the exact order they appear in the Cell class, any rearra
 * _checkSideCircle(side)
 * _makeCircle(side, sidex, sidey, opsidex, opsidey, radius)
 * _prepCircles(sideLen, soFar, app)
-* _chooseRadius(side, sidex, sidey, opsidex, opsidey)
+* _chooseRadius(side, sidex, sidey, opsidex, opsidey, coords)
 * _resetCoords(sidex, sidey, opsidex, opsidey, side, radius, coords = None, newCoords = None)
 * _checkCircleColl(radius, circle, opCircle)
 * _chooseCoords(side)
 * _chooseCoordsSquareOrRect(side, radius)
-* _chooseRadiusSquareOrRect(side, sidex, sidey, opsidex, opsidey)
+* _chooseRadiusSquareOrRect(side, sidex, sidey, opsidex, opsidey, coords)
 * _resetCoordsSquareOrRect(sidex, sidey, opsidex, opsidey, side, radius, coords = None, newCoords = None)
 * _chooseCoordsRhomb(side, radius)
 * _chooseRadiusRhomb(side, sidex, sidey, opsidex, opsidey)
@@ -35,8 +35,15 @@ Note this might not be the exact order they appear in the Cell class, any rearra
 Oh boy, these sure look like a lot of methods. And to think that I haven't listed all the class\object variables! Don't worry yet, though, because, before diving right into explaining every method individually, I will attempt to explain the logic behind the Cell class(right now, it's just the Graphics-related part).
 
 # The internal logic of the Cell
-By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell.
+By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell. You could think of it as the _initialization process_ of the  class.
 ### The initial position of the Cell
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
 ### The base shape of the Cell
-The term "base shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the BaseShape enum class: the Square has the value one, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
+The term "base shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the **BaseShape enum class**: the Square has the value 1, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
+### The area, angle and other randomly chosen variables
+Right as an object of this class is created, there are chosen certain randomish values necessary for drawing a cell. These values are:
+* **the Area of a Cell** - right now, this is a value randomly chosen between 50000 and 100000, however, once the A.I. is done, it should be based on previous cell generations(this is the "surface" value from the A.I. model). It represents the area occupied by the Cell(in pixels, of course) in the QGraphicsScene.
+* **the Angle** -  this variable is only relevant for the rhombus. It represents the value of the angle under the first point of the rhombus(first point as denoted by the sides encoding we've used for this project) and it is a random value between 30 and 160 degrees.
+* **the Multiplier** - this value is only relevant for rectangles. The height of the rectangle is determined by multiplying the value that a side of a square with the same area would have with the multiplier. Since it's chosen randomly between 0.37 and 0.8, it ensures that the height will be smaller than the width(as demonstrated by the equation below).
+* **the baseShapeKey** - this value is the key of the Base Shape of the Cell, according to the encoding I've presented earlier.
+* **the number of circles** - this value, called _circNum in the code, represents the number of circles, or, better said, of _pairs of semi-circles_ drawn on the shape. Since it counts the semi-circles two by two, it is chosen between 1 and 2.
