@@ -40,6 +40,11 @@ By internal logic, I mean the way the class objects function by themselves, ie i
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
 ### The base shape of the Cell
 The term "base shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the **BaseShape enum class**: the Square has the value 1, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
+### The encoding of the Base Shape
+Throughout the code, I've used a certain encoding for the Base Shape's sides and points, by assigning certain numbers to each sides. The following pictures show the encoding(it has been assumed that the top-left corner of each photo would be the (0,0) point in the Qt coordinate system):
+![encoding for a square or a rectangle](https://user-images.githubusercontent.com/38582034/64908331-47bfb600-d707-11e9-912f-dd4770c4c17b.png)
+![encoding for a rhombus](https://user-images.githubusercontent.com/38582034/64908340-6b82fc00-d707-11e9-8e9f-6bb662313849.png)
+
 ### The area, angle and other randomly chosen variables
 Right as an object of this class is created, there are chosen certain randomish values necessary for drawing a cell. These values are:
 * **the Area of a Cell** - right now, this is a value randomly chosen between 50000 and 100000, however, once the A.I. is done, it should be based on previous cell generations(this is the "surface" value from the A.I. model). It represents the area occupied by the Cell(in pixels, of course) in the QGraphicsScene.
