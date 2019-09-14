@@ -37,7 +37,7 @@ Oh boy, these sure look like a lot of methods. And to think that I haven't liste
 # The internal logic of the Cell
 By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell. You could think of it as the _initialization process_ of the  class.
 ## Table of contents:
-1. **The initial position of the Cell**
+1. [**The initial position of the Cell**](the-initial-position-of-the-cell)
 2. **The Base Shape of the Cell**
 3. **The encoding of the Base Shape**
 4. **The area, angle and other randomly chosen variables**
