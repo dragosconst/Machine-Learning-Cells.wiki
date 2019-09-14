@@ -59,7 +59,7 @@ Right as an object of this class is created, there are chosen certain randomish 
 * **the Angle** -  this variable is only relevant for the rhombus. It represents the value of the angle under the first point of the rhombus(first point as denoted by the sides encoding we've used for this project) and it is a random value between 30 and 160 degrees.
 * **the Multiplier** - this value is only relevant for rectangles. The height of the rectangle is determined by multiplying the value that a side of a square with the same area would have with the multiplier. Since it's chosen randomly between 0.37 and 0.8, it ensures that the height will be smaller than the width(as demonstrated by the equation below):
 ![maths](https://user-images.githubusercontent.com/38582034/64908482-6fb01900-d709-11e9-851a-6ed6824cb52d.png)
-* **the baseShapeKey** - this value is the key of the Base Shape of the Cell, according to the encoding I've presented earlier.
+* **the baseShapeKey** - this value is the key of the Base Shape of the Cell, according to the encoding I've presented [earlier](#2-The-Base-Shape-of-the-Cell).
 * **the number of circles** - this value, called _circNum in the code, represents the number of circles, or, better said, of _pairs of semi-circles_ drawn on the shape. Since it counts the semi-circles two by two, it is chosen between 1 and 2.
 
 ### 5. Drawing the Base Shape
