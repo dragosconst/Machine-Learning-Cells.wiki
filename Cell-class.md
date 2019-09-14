@@ -36,10 +36,15 @@ Oh boy, these sure look like a lot of methods. And to think that I haven't liste
 
 # The internal logic of the Cell
 By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell. You could think of it as the _initialization process_ of the  class.
+## Table of contents:
+1. **The initial position of the Cell**
+2. **The Base Shape of the Cell**
+3. **The encoding of the Base Shape**
+4. **The area, angle and other randomly chosen variables**
 ### The initial position of the Cell
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
-### The base shape of the Cell
-The term "base shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the **BaseShape enum class**: the Square has the value 1, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
+### The Base Shape of the Cell
+The term "Base Shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the **BaseShape enum class**: the Square has the value 1, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
 ### The encoding of the Base Shape
 Throughout the code, I've used a certain encoding for the Base Shape's sides and points, by assigning certain numbers to each sides. The following pictures show the encoding(it has been assumed that the top-left corner of each photo would be the (0,0) point in the Qt coordinate system):
 ![encoding for a square or a rectangle](https://user-images.githubusercontent.com/38582034/64908331-47bfb600-d707-11e9-912f-dd4770c4c17b.png)
