@@ -70,3 +70,14 @@ Afterwards, for all three cases, the graphics item is added to the [QGraphicsSce
 The most complex part of the internal logic is, by far, the part of it that handles the drawing process for the semi-circles. The method that does this is _prepCircles(), which is a sort of bigger wrapper for a bunch of different methods. In order to more clearly explain this method, I shall divide this section in multiple subsections.  
 ### 6a. The recursive call
 As it is evident by the break condition at the beginning of the method code and by the recursive call at the end of it, this is a recursive method. This ensures that, in the case that two pairs(or, who knows, maybe even more in the future) of semi-circles need to be drawn, instead of bloating the init function with a loop or some if conditionals, everything is handled by the method itself. The break condition is, obviously, the case in which the numbers of semi-circle pairs that have been drawn so far(which is stored in the soFar parameter) becomes equal to the number of semi-circle pairs that need to be drawn(stored in self._circleNum).
+### 6b. Choosing the coordinates for the semi-circles
+The first part of the drawing process is choosing the coordinates for the semi-circles. In order to understand how the coordinates are chosen, a basic knowledge of the Qt coordinate system and the way graphic items work is more than welcome.  
+The code of the method relevant to this subsection is this:
+```python
+self._chooseSide() # pretty obvious, chooses a side
+checkForBreak = self._circNum
+coords = self._chooseCoords(self._sidesWithCircles[sideLen]) # chooses the coords; the rhomb will return some coords ON the rhomb, not the coords of the top-left point
+if checkForBreak != self._circNum: # if circNum is changed, that means there was no space for a circle of minimum radius of 60
+    return 
+```
+
