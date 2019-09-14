@@ -41,6 +41,7 @@ By internal logic, I mean the way the class objects function by themselves, ie i
 2. [**The Base Shape of the Cell**](#The-Base-Shape-of-the-Cell)
 3. [**The encoding of the Base Shape**](#The-encoding-of-the-Base-Shape)
 4. [**The area, angle and other randomly chosen variables**](#The-area-angle-and-other-randomly-chosen-variables)
+5. [**Drawing the Base Shape**](#Drawing-the-Base-Shape)
 ### The initial position of the Cell
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
 ### The Base Shape of the Cell
@@ -51,10 +52,14 @@ Throughout the code, I've used a certain encoding for the Base Shape's sides and
 ![encoding for a rhombus](https://user-images.githubusercontent.com/38582034/64908340-6b82fc00-d707-11e9-8e9f-6bb662313849.png)
 
 ### The area, angle and other randomly chosen variables
-Right as an object of this class is created, there are chosen certain randomish values necessary for drawing a cell. These values are:
+Right as an object of this class is created, there are chosen certain randomish values necessary for drawing a cell. The values are all set at the initialization in order to ensure their constantness throughout the existence of the object. These values are:
 * **the Area of a Cell** - right now, this is a value randomly chosen between 50000 and 100000, however, once the A.I. is done, it should be based on previous cell generations(this is the "surface" value from the A.I. model). It represents the area occupied by the Cell(in pixels, of course) in the QGraphicsScene.
 * **the Angle** -  this variable is only relevant for the rhombus. It represents the value of the angle under the first point of the rhombus(first point as denoted by the sides encoding we've used for this project) and it is a random value between 30 and 160 degrees.
 * **the Multiplier** - this value is only relevant for rectangles. The height of the rectangle is determined by multiplying the value that a side of a square with the same area would have with the multiplier. Since it's chosen randomly between 0.37 and 0.8, it ensures that the height will be smaller than the width(as demonstrated by the equation below):
 ![maths](https://user-images.githubusercontent.com/38582034/64908482-6fb01900-d709-11e9-851a-6ed6824cb52d.png)
 * **the baseShapeKey** - this value is the key of the Base Shape of the Cell, according to the encoding I've presented earlier.
 * **the number of circles** - this value, called _circNum in the code, represents the number of circles, or, better said, of _pairs of semi-circles_ drawn on the shape. Since it counts the semi-circles two by two, it is chosen between 1 and 2.
+
+### Drawing the Base Shape
+The method that handles the drawing process is _drawShape(). The method is a [wrapper](https://en.wikipedia.org/wiki/Wrapper_function) that calls the appropriate methods for the Base Shape. The square and the rectangle have relatively straightforward methods: both create a [QGraphicsRectItem](https://doc.qt.io/qt-5/qgraphicsrectitem.html) object; the square uses the same value for its width and height, while the rectangle uses the [multiplier variable](#The-area-angle-and-other-randomly-chosen-variables) for determining the height and width. The rhombus, on the other side, creates a [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) object in the following way: it creates a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object to which it assigns, in the order given by the [relevant encoding](#The-encoding-of-the-Base-Shape), all 4 points of the shape and sets the polygon of the graphics item(the QGraphicsPolygonItem) as the newly created polygon.
+Afterwards, for all three cases, the graphics item is added to the [QGraphicsScene](https://doc.qt.io/qt-5/qgraphicsscene.html).
