@@ -64,6 +64,7 @@ Right as an object of this class is created, there are chosen certain randomish 
 
 ### 5. Drawing the Base Shape
 The method that handles the drawing process is _drawShape(). The method is a [wrapper](https://en.wikipedia.org/wiki/Wrapper_function) that calls the appropriate methods for the Base Shape. The square and the rectangle have relatively straightforward methods: both create a [QGraphicsRectItem](https://doc.qt.io/qt-5/qgraphicsrectitem.html) object; the square uses the same value for its width and height, while the rectangle uses the [multiplier variable](#The-area-angle-and-other-randomly-chosen-variables) for determining the height and width. The rhombus, on the other side, creates a [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) object in the following way: it creates a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object to which it assigns, in the order given by the [relevant encoding](#The-encoding-of-the-Base-Shape), all 4 points of the shape and sets the polygon of the graphics item(the QGraphicsPolygonItem) as the newly created polygon.  
+The length of the sides, in all three cases, is determined by some simple geometry. The only one that may seem more complex is the rhombus, however, it should take only a pen, paper and a few minutes to understand the trigonometry behind the calculations. 
 Afterwards, for all three cases, the graphics item is added to the [QGraphicsScene](https://doc.qt.io/qt-5/qgraphicsscene.html).
 
 ## 6. Drawing the semi-circles
