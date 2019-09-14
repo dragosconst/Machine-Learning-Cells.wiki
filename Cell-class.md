@@ -37,21 +37,23 @@ Oh boy, these sure look like a lot of methods. And to think that I haven't liste
 # The internal logic of the Cell
 By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell. You could think of it as the _initialization process_ of the  class.
 ## Table of contents:
-1. [**The initial position of the Cell**](#the-initial-position-of-the-cell)
-2. [**The Base Shape of the Cell**](#The-Base-Shape-of-the-Cell)
-3. [**The encoding of the Base Shape**](#The-encoding-of-the-Base-Shape)
-4. [**The area, angle and other randomly chosen variables**](#The-area-angle-and-other-randomly-chosen-variables)
-5. [**Drawing the Base Shape**](#Drawing-the-Base-Shape)
-### The initial position of the Cell
+1. [**The initial position of the Cell**](#1-the-initial-position-of-the-cell)
+2. [**The Base Shape of the Cell**](#2-The-Base-Shape-of-the-Cell)
+3. [**The encoding of the Base Shape**](#3-The-encoding-of-the-Base-Shape)
+4. [**The area, angle and other randomly chosen variables**](#4-The-area-angle-and-other-randomly-chosen-variables)
+5. [**Drawing the Base Shape**](#5-Drawing-the-Base-Shape)
+6. [**Drawing the semi-circles**](#6-Drawing-the-semi-circles)
+    * [**6a. The recursive call**](#6a-The-recursive-call)
+### 1. The initial position of the Cell
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
-### The Base Shape of the Cell
+### 2. The Base Shape of the Cell
 The term "Base Shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the **BaseShape enum class**: the Square has the value 1, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
-### The encoding of the Base Shape
+### 3. The encoding of the Base Shape
 Throughout the code, I've used a certain encoding for the Base Shape's sides and points, by assigning certain numbers to each sides. The following pictures show the encoding(it has been assumed that the top-left corner of each photo would be the (0,0) point in the Qt coordinate system):
 ![encoding for a square or a rectangle](https://user-images.githubusercontent.com/38582034/64908331-47bfb600-d707-11e9-912f-dd4770c4c17b.png)
 ![encoding for a rhombus](https://user-images.githubusercontent.com/38582034/64908340-6b82fc00-d707-11e9-8e9f-6bb662313849.png)
 
-### The area, angle and other randomly chosen variables
+### 4. The area, angle and other randomly chosen variables
 Right as an object of this class is created, there are chosen certain randomish values necessary for drawing a cell. The values are all set at the initialization in order to ensure their constantness throughout the existence of the object. These values are:
 * **the Area of a Cell** - right now, this is a value randomly chosen between 50000 and 100000, however, once the A.I. is done, it should be based on previous cell generations(this is the "surface" value from the A.I. model). It represents the area occupied by the Cell(in pixels, of course) in the QGraphicsScene.
 * **the Angle** -  this variable is only relevant for the rhombus. It represents the value of the angle under the first point of the rhombus(first point as denoted by the sides encoding we've used for this project) and it is a random value between 30 and 160 degrees.
@@ -60,6 +62,11 @@ Right as an object of this class is created, there are chosen certain randomish 
 * **the baseShapeKey** - this value is the key of the Base Shape of the Cell, according to the encoding I've presented earlier.
 * **the number of circles** - this value, called _circNum in the code, represents the number of circles, or, better said, of _pairs of semi-circles_ drawn on the shape. Since it counts the semi-circles two by two, it is chosen between 1 and 2.
 
-### Drawing the Base Shape
-The method that handles the drawing process is _drawShape(). The method is a [wrapper](https://en.wikipedia.org/wiki/Wrapper_function) that calls the appropriate methods for the Base Shape. The square and the rectangle have relatively straightforward methods: both create a [QGraphicsRectItem](https://doc.qt.io/qt-5/qgraphicsrectitem.html) object; the square uses the same value for its width and height, while the rectangle uses the [multiplier variable](#The-area-angle-and-other-randomly-chosen-variables) for determining the height and width. The rhombus, on the other side, creates a [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) object in the following way: it creates a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object to which it assigns, in the order given by the [relevant encoding](#The-encoding-of-the-Base-Shape), all 4 points of the shape and sets the polygon of the graphics item(the QGraphicsPolygonItem) as the newly created polygon.
+### 5. Drawing the Base Shape
+The method that handles the drawing process is _drawShape(). The method is a [wrapper](https://en.wikipedia.org/wiki/Wrapper_function) that calls the appropriate methods for the Base Shape. The square and the rectangle have relatively straightforward methods: both create a [QGraphicsRectItem](https://doc.qt.io/qt-5/qgraphicsrectitem.html) object; the square uses the same value for its width and height, while the rectangle uses the [multiplier variable](#The-area-angle-and-other-randomly-chosen-variables) for determining the height and width. The rhombus, on the other side, creates a [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) object in the following way: it creates a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object to which it assigns, in the order given by the [relevant encoding](#The-encoding-of-the-Base-Shape), all 4 points of the shape and sets the polygon of the graphics item(the QGraphicsPolygonItem) as the newly created polygon.  
 Afterwards, for all three cases, the graphics item is added to the [QGraphicsScene](https://doc.qt.io/qt-5/qgraphicsscene.html).
+
+## 6. Drawing the semi-circles
+The most complex part of the internal logic is, by far, the part of it that handles the drawing process for the semi-circles. The method that does this is _prepCircles(), which is a sort of bigger wrapper for a bunch of different methods. In order to more clearly explain this method, I shall divide this section in multiple subsections.  
+### 6a. The recursive call
+As it is evident by the break condition at the beginning of the method code and by the recursive call at the end of it, this is a recursive method. This ensures that, in the case that two pairs(or, who knows, maybe even more in the future) of semi-circles need to be drawn, instead of bloating the init function with a loop or some if conditionals, everything is handled by the method itself. The break condition is, obviously, the case in which the numbers of semi-circle pairs that have been drawn so far(which is stored in the soFar parameter) becomes equal to the number of semi-circle pairs that need to be drawn(stored in self._circleNum).
