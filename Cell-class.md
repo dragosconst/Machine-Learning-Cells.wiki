@@ -40,7 +40,7 @@ By internal logic, I mean the way the class objects function by themselves, ie i
 1. [**The initial position of the Cell**](#the-initial-position-of-the-cell)
 2. [**The Base Shape of the Cell**](#The-Base-Shape-of-the-Cell)
 3. [**The encoding of the Base Shape**](#The-encoding-of-the-Base-Shape)
-4. [**The area, angle and other randomly chosen variables**](#The-area,-angle-and-other-randomly-chosen-variables)
+4. [**The area, angle and other randomly chosen variables**](#The-area-angle-and-other-randomly-chosen-variables)
 ### The initial position of the Cell
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
 ### The Base Shape of the Cell
