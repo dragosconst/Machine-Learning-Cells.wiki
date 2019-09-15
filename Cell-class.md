@@ -47,6 +47,7 @@ By internal logic, I mean the way the class objects function by themselves, ie i
     * [**6a. The recursive call**](#6a-The-recursive-call)
     * [**6b. Choosing the coordinates for the semi-circles**](#6b-Choosing-the-coordinates-for-the-semi-circles)
     * [**6c. Choosing a value for the radius**](#6c-Choosing-a-value-for-the-radius)
+    * [**6d. Finally drawing the semi-circles**](#6d-Finally-drawing-the-semi-circles)
 ### 0. What does it do exactly?
 The purpose of the initialization process is, first and foremost, to draw a cell, which is, to say, a geometric shape, of a given area. Now, this could obviously be easily handled by making the cell look like a square, or a circle, or some image that gets resized in order to match the given area and so on and so fort, but this would make all cells look very similar(and boring). Therefore, in order to give them a more unique shape, while maintaining the given area, the algorithm makes use of the following observation: if there is, say, a square piece of paper, from which we cut a semi-circular area, and we afterwards stick this(the semi-circular area) to any other side of the piece of paper, the newly obtained shape keeps the area of the original square.  
 This simple observation is then applied to squares, rectangles and rhombuses and, hopefully, manages to generate fairly unique-looking shapes.  
@@ -112,5 +113,17 @@ newCoords = coords
 ```
 is because lists are mutable in python, and any change to, for example, the first element would affect both variables(names), which is the opposite of what should happen.  
 The last line of code in this subsection "resets" the coordinates for the inner and outer semi-circles, using the value of the radius. The image below should explain pretty clearly why such a change in the coordinates would be needed:![resetCoords](https://user-images.githubusercontent.com/38582034/64921741-87ea6b80-d7cf-11e9-9a3b-b7465ab79a37.png)  
-As it can be seen, in order to maintain its position on a given side, at least one of the XY coordinates has to change(in this case, since the "left" coordinate stays the same, it would be the y coordinate that changes).
+As it can be seen, in order to maintain its position on a given side, at least one of the XY coordinates has to change(in this case, since the "left" coordinate stays the same, it would be the y coordinate that changes).  
 
+### 6d. Finally drawing the semi-circles
+The code that manages the actual creation and drawing process of the two semi-circles is the following:
+```python
+circle, opCircle = self._makeCircle(self._sidesWithCircles[sideLen], newCoords[0], newCoords[1], newCoords[2], newCoords[3], radius)
+self._circles.append(circle) 
+self._circles.append(opCircle)
+app.mapScene.addItem(circle)
+app.mapScene.addItem(opCircle)
+'''
+The two objects created, _**circle**_ and _**opCircle**_, short for opposite circle, are the outer and inner semi-circles, in this order.  
+The object variable _circles is a list that contains all the semi-circles added to the Cell object.  
+The last two lines of code add the recently created graphic items to the QGraphicsScene. App is a MLCellApp object, passed by a parameter to the _prepCircles() function.
