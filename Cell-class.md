@@ -123,7 +123,7 @@ self._circles.append(circle)
 self._circles.append(opCircle)
 app.mapScene.addItem(circle)
 app.mapScene.addItem(opCircle)
-'''
+```
 The two objects created, _**circle**_ and _**opCircle**_, short for opposite circle, are the outer and inner semi-circles, in this order.  
 The object variable _circles is a list that contains all the semi-circles added to the Cell object.  
 The last two lines of code add the recently created graphic items to the QGraphicsScene. App is a MLCellApp object, passed by a parameter to the _prepCircles() function.
