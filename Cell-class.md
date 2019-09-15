@@ -127,3 +127,7 @@ app.mapScene.addItem(opCircle)
 The two objects created, _**circle**_ and _**opCircle**_, short for opposite circle, are the outer and inner semi-circles, in this order.  
 The object variable _circles is a list that contains all the semi-circles added to the Cell object.  
 The last two lines of code add the recently created graphic items to the QGraphicsScene. App is a MLCellApp object, passed by a parameter to the _prepCircles() function.
+
+***
+
+This should be a pretty clear explanation of how the internal logic of the class works. Obviously, this has all been a simplification of the code, but it should be enough to grasp _what the code does_. 
