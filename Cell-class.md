@@ -81,4 +81,5 @@ coords = self._chooseCoords(self._sidesWithCircles[sideLen]) # chooses the coord
 if checkForBreak != self._circNum: # if circNum is changed, that means there was no space for a circle of minimum radius of 60
     return 
 ```
+Let's break down the code for further clarity.  
 
