@@ -37,22 +37,32 @@ Oh boy, these sure look like a lot of methods. And to think that I haven't liste
 # The internal logic of the Cell
 By internal logic, I mean the way the class objects function by themselves, ie irrelevant of any external conditions. This refers to, mainly, the initial drawing of the cell. You could think of it as the _initialization process_ of the  class.
 ## Table of contents:
+0. [**What does it do exactly?**](#0-What-does-it-do-exactly)
 1. [**The initial position of the Cell**](#1-the-initial-position-of-the-cell)
 2. [**The Base Shape of the Cell**](#2-The-Base-Shape-of-the-Cell)
-3. [**The encoding of the Base Shape**](#3-The-encoding-of-the-Base-Shape)
+3. [**The encoding of the Base Shape and semi-circles**](#3-The-encoding-of-the-Base-Shape-and-semi-circles)
 4. [**The area, angle and other randomly chosen variables**](#4-The-area-angle-and-other-randomly-chosen-variables)
 5. [**Drawing the Base Shape**](#5-Drawing-the-Base-Shape)
 6. [**Drawing the semi-circles**](#6-Drawing-the-semi-circles)
     * [**6a. The recursive call**](#6a-The-recursive-call)
+### 0. What does it do exactly?
+The purpose of the initialization process is, first and foremost, to draw a cell, which is, to say, a geometric shape, of a given area. Now, this could obviously be easily handled by making the cell look like a square, or a circle, or some image that gets resized in order to match the given area and so on and so fort, but this would make all cells look very similar(and boring). Therefore, in order to give them a more unique shape, while maintaining the given area, the algorithm makes use of the following observation: if there is, say, a square piece of paper, from which we cut a semi-circular area, and we afterwards stick this(the semi-circular area) to any other side of the piece of paper, the newly obtained shape keeps the area of the original square.  
+This simple observation is then applied to squares, rectangles and rhombuses and, hopefully, manages to generate fairly unique-looking shapes.  
+![example](https://user-images.githubusercontent.com/38582034/64920806-37214580-d7c4-11e9-8596-f229795a17be.png)  
+This image shows an example of the algorithm described earlier, the blue shape has the same area as the initial rectangle.  
+The following sections should give a clear insight on how this is achieved, by detailing the whole process step by step.
 ### 1. The initial position of the Cell
 Right now, the top-left point of the cell is assumed to be (300, 300), for debugging purposes, but there will be added some sort of determining a suitable randomish position later on.
 ### 2. The Base Shape of the Cell
 The term "Base Shape", which will often be used later on in the wiki and in the code, refers to the initial shape from which the Cell is drawn, which could be a square, a rectangle or a rhombus. The method _chooseShape() handles this choice, by choosing a random whole number in the [1, 3] interval. The signification of each number is given by the **BaseShape enum class**: the Square has the value 1, the Rectangle has the value 2 and the Rhombus has the value 3. This class is used mainly to avoid [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)) in the code. 
-### 3. The encoding of the Base Shape
+### 3. The encoding of the Base Shape and semi-circles
 Throughout the code, I've used a certain encoding for the Base Shape's sides and points, by assigning certain numbers to each sides. The following pictures show the encoding(it has been assumed that the top-left corner of each photo would be the (0,0) point in the Qt coordinate system):
 ![encoding for a square or a rectangle](https://user-images.githubusercontent.com/38582034/64908331-47bfb600-d707-11e9-912f-dd4770c4c17b.png)
-![encoding for a rhombus](https://user-images.githubusercontent.com/38582034/64908340-6b82fc00-d707-11e9-8e9f-6bb662313849.png)
-
+![encoding for a rhombus](https://user-images.githubusercontent.com/38582034/64908340-6b82fc00-d707-11e9-8e9f-6bb662313849.png)  
+By the encoding of semi-circles, I'm referring to the "outer" and "inner" naming I will be using later on in the wiki.
+The outer semi-circle is never contained within the Base Shape, while the opposite is true for the inner circle.  
+![circle naming](https://user-images.githubusercontent.com/38582034/64920273-43a29f80-d7be-11e9-9160-e20a67859524.png)  
+The red circle is an outer semi-circle and the green semi-circle is its corresponding inner circle. Outer and Inner semi-circles are always drawn in pairs.
 ### 4. The area, angle and other randomly chosen variables
 Right as an object of this class is created, there are chosen certain randomish values necessary for drawing a cell. The values are all set at the initialization in order to ensure their constantness throughout the existence of the object. These values are:
 * **the Area of a Cell** - right now, this is a value randomly chosen between 50000 and 100000, however, once the A.I. is done, it should be based on previous cell generations(this is the "surface" value from the A.I. model). It represents the area occupied by the Cell(in pixels, of course) in the QGraphicsScene.
@@ -82,4 +92,5 @@ if checkForBreak != self._circNum: # if circNum is changed, that means there was
     return 
 ```
 Let's break down the code for further clarity.  
-
+The first thing the program does is choosing on which side to draw the [outer semicircle](#3-The-encoding-of-the-Base-Shape-and-semi-circles). The algorithm is fairly straightforward, it randomly chooses a side of the Base Shape and it checks whether or not there is already a semi-circle drawn on it, until it finds an empty side. The implication of this is that there can be only one semi-circle drawn(outer or inner) on any side at any given time. This is done for simplicity, mainly.  
+The next part of the code might look a bit puzzling. The _chooseCoords() method tries to find some coordinates on the chosen side from which it could draw a semi-circle of a radius of 60 pixels. I've chosen 60, because smaller values made really small circles that were barely noticeable. Obviously, the difficulty in choosing these coordinates comes from the inner circle, because a radius of 60 could make 
