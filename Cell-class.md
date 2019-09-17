@@ -47,7 +47,7 @@ By internal logic, I mean the way the class objects function by themselves, ie i
     * [**6a. The recursive call**](#6a-The-recursive-call)
     * [**6b. Choosing the coordinates for the semi-circles**](#6b-Choosing-the-coordinates-for-the-semi-circles)
     * [**6c. Choosing a value for the radius**](#6c-Choosing-a-value-for-the-radius)
-    * [**6d. Finally adding the semi-circles**](#6d-Finally-adding-the-semi-circles)
+    * [**6d. Finally creating the semi-circles**](#6d-Finally-creating-the-semi-circles)
 ### 0. What does it do exactly?
 The purpose of the initialization process is, first and foremost, to draw a cell, which is, to say, a geometric shape, of a given area. Now, this could obviously be easily handled by making the cell look like a square, or a circle, or some image that gets resized in order to match the given area and so on and so fort, but this would make all cells look very similar(and boring). Therefore, in order to give them a more unique shape, while maintaining the given area, the algorithm makes use of the following observation: if there is, say, a square piece of paper, from which we cut a semi-circular area, and we afterwards stick this(the semi-circular area) to any other side of the piece of paper, the newly obtained shape keeps the area of the original square.  
 This simple observation is then applied to squares, rectangles and rhombuses and, hopefully, manages to generate fairly unique-looking shapes.  
