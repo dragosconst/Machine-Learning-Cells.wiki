@@ -26,10 +26,10 @@ Note this might not be the exact order they appear in the Cell class, any rearra
 * _getRhombPoints()
 * _getRhombLines()
 * _smallestDistRhomb(point, side)
-* _drawShape(scene, view)
-* _drawRhomb(scene, view)
-* _drawRect(scene, view)
-* _drawSquare(scene, view)
+* _createShape(scene, view)
+* _createRhomb(scene, view)
+* _createRect(scene, view)
+* _createSquare(scene, view)
 
 ***
 Oh boy, these sure look like a lot of methods. And to think that I haven't listed any of the class\object variables! Don't worry yet, though, because, before diving right into explaining every method individually, I will attempt to explain the logic behind the Cell class(right now, it's just the Graphics-related part).
@@ -42,12 +42,12 @@ By internal logic, I mean the way the class objects function by themselves, ie i
 2. [**The Base Shape of the Cell**](#2-The-Base-Shape-of-the-Cell)
 3. [**The encoding of the Base Shape and semi-circles**](#3-The-encoding-of-the-Base-Shape-and-semi-circles)
 4. [**The area, angle and other randomly chosen variables**](#4-The-area-angle-and-other-randomly-chosen-variables)
-5. [**Drawing the Base Shape**](#5-Drawing-the-Base-Shape)
-6. [**Drawing the semi-circles**](#6-Drawing-the-semi-circles)
+5. [**Creating the Base Shape**](#5-Creating-the-Base-Shape)
+6. [**Creating the semi-circles**](#6-Creating-the-semi-circles)
     * [**6a. The recursive call**](#6a-The-recursive-call)
     * [**6b. Choosing the coordinates for the semi-circles**](#6b-Choosing-the-coordinates-for-the-semi-circles)
     * [**6c. Choosing a value for the radius**](#6c-Choosing-a-value-for-the-radius)
-    * [**6d. Finally drawing the semi-circles**](#6d-Finally-drawing-the-semi-circles)
+    * [**6d. Finally adding the semi-circles**](#6d-Finally-adding-the-semi-circles)
 ### 0. What does it do exactly?
 The purpose of the initialization process is, first and foremost, to draw a cell, which is, to say, a geometric shape, of a given area. Now, this could obviously be easily handled by making the cell look like a square, or a circle, or some image that gets resized in order to match the given area and so on and so fort, but this would make all cells look very similar(and boring). Therefore, in order to give them a more unique shape, while maintaining the given area, the algorithm makes use of the following observation: if there is, say, a square piece of paper, from which we cut a semi-circular area, and we afterwards stick this(the semi-circular area) to any other side of the piece of paper, the newly obtained shape keeps the area of the original square.  
 This simple observation is then applied to squares, rectangles and rhombuses and, hopefully, manages to generate fairly unique-looking shapes.  
@@ -75,13 +75,12 @@ Right as an object of this class is created, there are chosen certain random val
 * **the baseShapeKey** - this value is the key of the Base Shape of the Cell, according to the encoding I've presented [earlier](#2-The-Base-Shape-of-the-Cell).
 * **the number of circles** - this value, called _\_circNum_ in the code, represents the number of circles, or, better said, of _pairs of semi-circles_ drawn on the shape. Since it counts the semi-circles two by two, it is chosen between 1 and 2.
 
-### 5. Drawing the Base Shape
-The method that handles the drawing process is _\_drawShape()_. The method is a [wrapper](https://en.wikipedia.org/wiki/Wrapper_function) that calls the appropriate methods for the Base Shape. The square and the rectangle have relatively straightforward methods: both create a [QGraphicsRectItem](https://doc.qt.io/qt-5/qgraphicsrectitem.html) object; the square uses the same value for its width and height, while the rectangle uses the [multiplier variable](#The-area-angle-and-other-randomly-chosen-variables) for determining the height and width. The rhombus, on the other side, creates a [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) object in the following way: it creates a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object to which it assigns, in the order given by the [relevant encoding](#The-encoding-of-the-Base-Shape), all 4 points of the shape and sets the polygon of the graphics item(the [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html)) as the newly created polygon.  
-The length of the sides, in all three cases, is determined by some simple geometry. The only one that may seem more complex is the rhombus, however, it should take only a pen, paper and a few minutes to understand the trigonometry behind the calculations.   
-Afterwards, for all three cases, the graphics item is added to the [QGraphicsScene](https://doc.qt.io/qt-5/qgraphicsscene.html).
+### 5. Creating the Base Shape
+The method that handles the creation process is _\_createShape()_. The method is a [wrapper](https://en.wikipedia.org/wiki/Wrapper_function) that calls the appropriate methods for the Base Shape. The square and the rectangle have relatively straightforward methods: both create a [QGraphicsRectItem](https://doc.qt.io/qt-5/qgraphicsrectitem.html) object; the square uses the same value for its width and height, while the rectangle uses the [multiplier variable](#The-area-angle-and-other-randomly-chosen-variables) for determining the height and width. The rhombus, on the other side, creates a [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) object in the following way: it creates a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object to which it assigns, in the order given by the [relevant encoding](#The-encoding-of-the-Base-Shape), all 4 points of the shape and sets the polygon of the graphics item(the [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html)) as the newly created polygon.  
+The length of the sides, in all three cases, is determined by some simple geometry. The only one that may seem more complex is the rhombus, however, it should take only a pen, paper and a few minutes to understand the trigonometry behind the calculations.  
 
-## 6. Drawing the semi-circles
-The most complex part of the internal logic is, by far, the part of it that handles the drawing process for the semi-circles. The method that does this is _\_prepCircles()_, which is a sort of bigger wrapper for a bunch of different methods. In order to more clearly explain this method, I shall divide this section in multiple subsections.  
+## 6. Creating the semi-circles
+The most complex part of the internal logic is, by far, the part of it that handles the creation process for the semi-circles. The method that does this is _\_prepCircles()_, which is a sort of bigger wrapper for a bunch of different methods. In order to more clearly explain this method, I shall divide this section in multiple subsections.  
 ### 6a. The recursive call
 As it is evident by the break condition at the beginning of the method code and by the recursive call at the end of it, this is a recursive method. This ensures that, in the case that two pairs(or, who knows, maybe even more in the future) of semi-circles need to be drawn, instead of bloating the init function with a loop or some if conditionals, everything is handled by the method itself. The break condition is, obviously, the case in which the numbers of semi-circle pairs that have been drawn so far(which is stored in the _soFar_ parameter) becomes equal to the number of semi-circle pairs that need to be drawn(stored in _self.\_circleNum_).
 ### 6b. Choosing the coordinates for the semi-circles
@@ -115,18 +114,15 @@ is because lists are mutable in python, and any change to, for example, the firs
 The last line of code in this subsection "resets" the coordinates for the inner and outer semi-circles, using the value of the radius. The image below should explain pretty clearly why such a change in the coordinates would be needed:![resetCoords](https://user-images.githubusercontent.com/38582034/64921741-87ea6b80-d7cf-11e9-9a3b-b7465ab79a37.png)  
 As it can be seen, in order to maintain its position on a given side, at least one of the XY coordinates has to change(in this case, since the "left" coordinate stays the same, it would be the Y coordinate that changes).  
 
-### 6d. Finally drawing the semi-circles
-The code that manages the actual creation and drawing process of the two semi-circles is the following:
+### 6d. Finally creating the semi-circles
+The code that manages the actual creation process of the two semi-circles is the following:
 ```python
 circle, opCircle = self._makeCircle(self._sidesWithCircles[sideLen], newCoords[0], newCoords[1], newCoords[2], newCoords[3], radius)
 self._circles.append(circle) 
 self._circles.append(opCircle)
-app.mapScene.addItem(circle)
-app.mapScene.addItem(opCircle)
 ```
 The two objects created, _**circle**_ and _**opCircle**_, short for opposite circle, are the outer and inner semi-circles, in this order.  
 The object variable _\_circles_ is a list that contains all the semi-circles added to the Cell object.  
-The last two lines of code add the recently created graphic items to the [QGraphicsScene](https://doc.qt.io/qt-5/qgraphicsscene.html). App is a MLCellApp object, passed by a parameter to the _\_prepCircles()_ function.
 
 ***
 
