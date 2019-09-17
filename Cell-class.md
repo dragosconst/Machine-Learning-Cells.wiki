@@ -48,6 +48,7 @@ By internal logic, I mean the way the class objects function by themselves, ie i
     * [**6b. Choosing the coordinates for the semi-circles**](#6b-Choosing-the-coordinates-for-the-semi-circles)
     * [**6c. Choosing a value for the radius**](#6c-Choosing-a-value-for-the-radius)
     * [**6d. Finally creating the semi-circles**](#6d-Finally-creating-the-semi-circles)
+7. [**Creating and drawing the Final Item**](#7-Creating-and-drawing-the-Final-Item)
 ### 0. What does it do exactly?
 The purpose of the initialization process is, first and foremost, to draw a cell, which is, to say, a geometric shape, of a given area. Now, this could obviously be easily handled by making the cell look like a square, or a circle, or some image that gets resized in order to match the given area and so on and so fort, but this would make all cells look very similar(and boring). Therefore, in order to give them a more unique shape, while maintaining the given area, the algorithm makes use of the following observation: if there is, say, a square piece of paper, from which we cut a semi-circular area, and we afterwards stick this(the semi-circular area) to any other side of the piece of paper, the newly obtained shape keeps the area of the original square.  
 This simple observation is then applied to squares, rectangles and rhombuses and, hopefully, manages to generate fairly unique-looking shapes.  
@@ -123,6 +124,23 @@ self._circles.append(opCircle)
 ```
 The two objects created, _**circle**_ and _**opCircle**_, short for opposite circle, are the outer and inner semi-circles, in this order.  
 The object variable _\_circles_ is a list that contains all the semi-circles added to the Cell object.  
+
+### 7. Creating and drawing the Final Item
+The term "Final Shape" will be used to refer to the polygon made by adding and subtracting the outer and inner semi-circles from the Base Shape. The term "Final Item" is the [QGraphicsPolygonItem](https://doc.qt.io/qt-5/qgraphicspolygonitem.html) that contains the Final Shape.  
+The creation process is fairly easy to understand. The method _\_createPolyItem()_ is a small method that simply creates the Final Item:
+```python
+def _createPolyItem(self):
+    polyItem = QtWidgets.QGraphicsPolygonItem()
+    polyItem.setPolygon(self._createPoly())
+    return polyItem
+```
+The real "heavy lifting" of the creation process is done by the _\_createPoly()_ method. As its name suggests, the function returns a polygon, more exactly a [QPolygonF](https://doc.qt.io/qt-5/qpolygonf.html) object, that is the Final Shape.  
+Without getting into too much detail, the method works in the following manner:
+1. The first point(top-left point for squares and rectangles or the one given by the [relevant encoding](#3-The-encoding-of-the-Base-Shape-and-semi-circles) for rhombuses) is added to the Final Shape.
+2. The program then searches for a semi-circle on the corresponding side(a point's corresponding side will be the side with the same number as the point, as given by the [relevant encoding](#3-The-encoding-of-the-Base-Shape-and-semi-circles)) and, should it find one, adds the semi-circle to the polygon. The addition process is done by adding a total of 180 * 16 points, each point being at the distance of 1/16 of a degree from any of its neighbors. This is essentially mimicking the way Qt draws ellipses. The real challenge about this is knowing with which point of the semi-circle to start. As it is shown in the image below, the "direction" in which the Final Shape is drawn is a clockwise one: ![pointDir](https://user-images.githubusercontent.com/38582034/65038995-e6435580-d959-11e9-976a-770cc2927fca.png)  
+However, semi-circles are drawn in a _counter clockwise_ manner, which means that the _first point_ of a semi circle, i.e. the point on the circle which creates with the x-axis an arc of _n_ degrees, where _n_ is the _startAngle_ of the semi-circle [QGraphicsEllipseItem](https://doc.qt.io/qt-5/qgraphicsellipseitem.html) object, could, in certain cases, be on the exact opposite end that we would want it to be. The next picture will contain such an example: ![dirExample](https://user-images.githubusercontent.com/38582034/65040384-f14bb500-d95c-11e9-83b0-fafb5439d977.png)  
+As it can be seen, the outer semi-circle's starting point is on the opposite end of where it should be on the circle. Inner semi-circles, on the other hand, don't have such a problem, since, while their direction is in direct conflict with the creation direction of the side of their corresponding outer semi-circle, their direction is the same as the side on which they are drawn, because opposing sides have opposing drawing directions(this is true for both clockwise and counter clockwise ways of creating a polygon). Therefore, outer semi-circles will be added starting from their _last point_(and going "in reverse" up until their _first point_), while inner semi-circles will be added normally.
+3. If possible, the next point of the Base Shape is added and step 2 is repeated for the corresponding side. Otherwise, it means that all points have been added and the polygon is completed and, therefore, is returned.
 
 ***
 
